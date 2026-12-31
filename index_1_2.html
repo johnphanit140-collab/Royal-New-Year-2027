@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal New Year 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@700&family=Kantumruy+Pro:wght@600;700&family=Moul&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center,
+    #33204c, #100817 55%, #020106);
+  color: white;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  animation: appear 2s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.top {
+  color: #ffe5a0;
+  letter-spacing: 7px;
+  font-size: 13px;
+}
+
+h1 {
+  margin-top: 25px;
+  font-size: clamp(35px, 8vw, 70px);
+  background: linear-gradient(
+    90deg, #fff5c0, #ffd700, #ff9d00, #fff5c0
+  );
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+  to {background-position: 200% center;}
+}
+
+.year {
+  font-size: clamp(90px, 20vw, 150px);
+  font-weight: 900;
+  color: #ffd700;
+  text-shadow:
+    0 0 10px gold,
+    0 0 35px orange,
+    0 0 65px #ff8c00;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {transform: translateY(-12px);}
+}
+
+.subtitle {
+  color: #f9e9c0;
+  line-height: 2;
+  font-size: 16px;
+  font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+}
+
+button.wish-btn {
+  margin-top: 30px;
+  padding: 15px 35px;
+  background: linear-gradient(45deg, #b8860b, #ffe58a);
+  border: 1px solid white;
+  border-radius: 40px;
+  color: #261400;
+  font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #ffd70080;
+  transition: .3s;
+}
+
+button.wish-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px gold;
+}
+
+#message {
+  color: gold;
+  margin-top: 25px;
+  line-height: 2;
+  font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+}
+
+.footer {
+  color: #b7a68b;
+  font-size: 12px;
+  margin-top: 35px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="content">
+
+  <div class="top">✨ A NEW BEGINNING ✨</div>
+
+  <h1>HAPPY NEW YEAR</h1>
+
+  <div class="year">2027</div>
+
+  <div class="subtitle">
+    សួស្ដីឆ្នាំថ្មី ២០២៧ 🎊<br>
+    សូមឲ្យឆ្នាំថ្មីពោរពេញដោយសេចក្ដីសុខ<br>
+    សំណាងល្អ និងជោគជ័យគ្រប់ភារកិច្ច។
+  </div>
+
+  <button class="wish-btn" onclick="celebrate()">
+    🎆 សូមចុចទទួលយកពាក្យជូនពរ
+  </button>
+
+  <div id="message"></div>
+
+  <div class="footer">
+    GOODBYE 2026 • HELLO 2027
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+function createFirework(x, y) {
+  const colors = [
+    "#ffd700", "#ff4d6d",
+    "#ffffff", "#00e5ff", "#ff9f1c"
+  ];
+
+  for (let i = 0; i < 90; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 5 + 1;
+
+    particles.push({
+      x: x,
+      y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 100,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0, p.life / 100);
+    ctx.fillStyle = p.color;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.life <= 0) {
+      particles.splice(i, 1);
+    }
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+
+function celebrate() {
+  createFirework(
+    Math.random() * canvas.width,
+    Math.random() * canvas.height * 0.5
+  );
+
+  document.getElementById("message").innerHTML =`
+    "🎉 HAPPY NEW YEAR 2027 🎉<br>" +
+    "សូមឲ្យក្ដីសុបិនរបស់អ្នកក្លាយជាការពិត ❤️<br>
+    ចិត្តំ​ គុត្តំ​ សុខាវហំ =>
+    ការគ្រប់គ្រង់ចិត្តរមែងនាំមកនៅសេចក្ដីសុខ។​<br>
+    ចិត្តំ ទន្តំ សុខាវហំ=>
+    ការទូរន្មានចិត្តរមែងនាំមកនៅសេចក្ដីសុខ។ <br>
+
+    =====សាធុ!​សាធុ!សាធុ!=====
+
+    
+    `;
+ 
+}
+
+setInterval(() => {
+  createFirework(Math.random() * canvas.width,
+    Math.random() * canvas.height * 0.55
+  );
+}, 900);
+
+animate();
+</script>
+
+</body>
+</html>
