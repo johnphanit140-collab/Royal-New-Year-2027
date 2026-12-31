@@ -218,7 +218,7 @@ function animate() {
     }
   });
 
-  ctx.globalAlpha = 1;
+ctx.globalAlpha = 1;
   requestAnimationFrame(animate);
 }
 
@@ -228,22 +228,17 @@ function celebrate() {
     Math.random() * canvas.height * 0.5
   );
 
-  document.getElementById("message").innerHTML =`
-    "🎉 HAPPY NEW YEAR 2027 🎉<br>" +
-    "សូមឲ្យក្ដីសុបិនរបស់អ្នកក្លាយជាការពិត ❤️<br>
-  
-
-    =====សូមឳ្យសម្រស់កាន់តែស្អាត់ មានសុខភាពល្អជួបតែរឿងល្អៗក្នុងជីវិត​ Don't forget to love me❤️❤️❤️❤️❤️!=====
-
-    
-    `;
- 
+  document.getElementById("message").innerHTML =
+    "🎆 HAPPY NEW YEAR 2027 🎆<br>" +
+    "សូមឱ្យក្តីសុបិនរបស់អ្នកក្លាយជាការពិត ❤️<br>" +
+    "=====សូមជូនស្រស់កាន់តែស្អាត មានសុខភាពល្អជួបតែរឿងល្អក្នុងជីវិត Don't forget to love me ❤️❤️❤️❤️❤️=====";
 }
 
 setInterval(() => {
-  createFirework(Math.random() * canvas.width,
+  createFirework(
+    Math.random() * canvas.width,
     Math.random() * canvas.height * 0.55
-  );
+  
 }, 900);
 
 animate();
