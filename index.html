@@ -146,7 +146,7 @@ button.wish-btn:hover {
   <div class="subtitle">
     សួស្ដីឆ្នាំថ្មី ២០២៧ 🎊<br>
     សូមឲ្យឆ្នាំថ្មីពោរពេញដោយសេចក្ដីសុខ<br>
-    សំណាងល្អ និងជោគជ័យគ្រប់ភារកិច្ច។
+    សំណាងល្អ និងជោគជ័យគ្រប់ភារកិច្ច។<br>
     For bby neang
   </div>
 
@@ -167,13 +167,16 @@ const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
 function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
 resize();
 window.addEventListener("resize", resize);
 
+const MAX_PARTICLES = 1200;
 let particles = [];
 
 function createFirework(x, y) {
@@ -183,6 +186,10 @@ function createFirework(x, y) {
   ];
 
   for (let i = 0; i < 90; i++) {
+    if (particles.length >= MAX_PARTICLES) {
+      particles.shift();
+    }
+
     const angle = Math.random() * Math.PI * 2;
     const speed = Math.random() * 5 + 1;
 
@@ -192,15 +199,17 @@ function createFirework(x, y) {
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
       life: 100,
-      color: colors[Math.floor(Math.random() * colors.length)]
+      color: colors[Math.
+        floor(Math.random() * colors.length)]
     });
   }
 }
 
 function animate() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-  particles.forEach((p, i) => {
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
     p.x += p.vx;
     p.y += p.vy;
     p.vy += 0.025;
@@ -216,29 +225,32 @@ function animate() {
     if (p.life <= 0) {
       particles.splice(i, 1);
     }
-  });
+  }
 
-ctx.globalAlpha = 1;
+  ctx.globalAlpha = 1;
   requestAnimationFrame(animate);
 }
 
 function celebrate() {
   createFirework(
-    Math.random() * canvas.width,
-    Math.random() * canvas.height * 0.5
+    Math.random() * window.innerWidth,
+    Math.random() * window.innerHeight * 0.5
   );
 
-  document.getElementById("message").innerHTML =
-    "🎆 HAPPY NEW YEAR 2027 🎆<br>" +
-    "សូមឱ្យក្តីសុបិនរបស់អ្នកក្លាយជាការពិត ❤️<br>" +
-    "=====សូមជូនស្រស់កាន់តែស្អាត មានសុខភាពល្អជួបតែរឿងល្អក្នុងជីវិត Don't forget to love me ❤️❤️❤️❤️❤️=====";
+  const msg = document.getElementById("message");
+  if (msg) {
+    msg.innerHTML =
+      "🎆 HAPPY NEW YEAR 2027 🎆<br>" +
+      "សូមឱ្យក្តីសុបិនរបស់អ្នកក្លាយជាការពិត ❤️<br>" +
+      "=====សូមជូនស្រស់កាន់តែស្អាត មានសុខភាពល្អជួបតែរឿងល្អក្នុងជីវិត Don't forget to love me ❤️❤️❤️❤️❤️=====";
+  }
 }
 
 setInterval(() => {
   createFirework(
-    Math.random() * canvas.width,
-    Math.random() * canvas.height * 0.55
-  
+    Math.random() * window.innerWidth,
+    Math.random() * window.innerHeight * 0.55
+  );
 }, 900);
 
 animate();
